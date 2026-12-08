@@ -212,6 +212,22 @@ function globalSearch(q){
   box.innerHTML=matches.length?matches.slice(0,8).map(p=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong>${p[0]}</strong><br><small style="color:var(--muted)">${p[1]} · ${rupiah(p[2])}</small></div>`).join(""):`<p style="color:var(--muted)">Produk tidak ditemukan.</p>`;
 }
 document.addEventListener("DOMContentLoaded",()=>renderCart());
+
+function currentOpen(){
+  const now=new Date();
+  const h=now.getHours()+now.getMinutes()/60;
+  const open=h>=9&&h<22;
+
+  document.querySelectorAll(".open-status").forEach(el=>{
+    el.innerHTML=open
+      ? '<span class="dot"></span> Open now · 09.00–22.00 WIB'
+      : '<span class="dot" style="background:var(--red)"></span> Closed · Opens 09.00 WIB'
+  });
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+  currentOpen();
+}); 
 </script>
 
 </body></html>
