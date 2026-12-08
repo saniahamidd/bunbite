@@ -261,5 +261,5 @@ function currentOpen(){
  const now=new Date(); const h=now.getHours()+now.getMinutes()/60; const open=h>=9&&h<22;
  document.querySelectorAll(".open-status").forEach(el=>{el.innerHTML=open?'<span class="dot"></span> Open now · 09.00–22.00 WIB':'<span class="dot" style="background:var(--red)"></span> Closed · Opens 09.00 WIB'})
 }
-document.addEventListener("DOMContentLoaded",()=>{renderCart();currentOpen()});
+document.addEventListener("DOMContentLoaded",()=>{renderCart();currentOpen();const favorites=document.querySelector("#homeFavorites");if(favorites)favorites.innerHTML=BEST.map(name=>productCard(PRODUCTS.find(p=>p[0]===name))).join("")});
 </script></body></html>
