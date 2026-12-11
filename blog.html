@@ -7,17 +7,45 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
+
 <header>
- <div class="container nav">
-  <a class="logo" href="index.html"><span class="bun">BUN</span><span class="bite">BITE</span><small>GOOD FOOD, HAPPY BITES!</small></a>
-  <nav class="navlinks"><a class="" href="index.html">Home</a><a class="" href="menu.html">Menu</a><a class="" href="about us.html">About Us</a><a class="active" href="blog.html">Blog</a><a class="" href="contact.htm">Contact</a></nav>
-  <div class="nav-actions">
-   <a class="order" href="menu.html">Order Now</a>
-   <button class="icon-btn" onclick="openSearch()" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
-   <button class="icon-btn" onclick="openDrawer()" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i></button>
+  <div class="container nav">
+
+    <!-- BRAND LOGO -->
+    <a class="logo" href="index.html">
+      <img src="images/Logo Bunbite.PNG" alt="Logo BUNBITE" class="brand-logo">
+
+      <div class="brand-text">
+        <span class="brand-name">BUNBITE</span>
+        <small>GOOD FOOD, HAPPY BITES!</small>
+      </div>
+    </a>
+
+    <!-- NAVIGATION -->
+    <nav class="navlinks">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="about us.html">About Us</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.htm">Contact</a>
+    </nav>
+
+    <!-- ACTIONS -->
+    <div class="nav-actions">
+      <a class="order" href="menu.html">Order Now</a>
+
+      <button class="icon-btn" onclick="openSearch()" aria-label="Search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+
+      <button class="icon-btn" onclick="openDrawer()" aria-label="Cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+      </button>
+    </div>
+
   </div>
- </div>
 </header>
+
 
 <section class="blog-hero">
  <img src="images/hero_blog.png" alt="BUNBITE blog" onerror="this.style.display='none'">
@@ -80,7 +108,7 @@
 </section>
 
 
-<div id="shareModal" class="share-modal"><div class="share-modal-card"><button class="share-close" onclick="closeShare()" aria-label="Close">×</button><div class="eyebrow">SHARE ARTICLE</div><h3 id="shareTitle">Share</h3><p>Pilih platform untuk membagikan artikel ini.</p><div class="share-options"><button onclick="shareTo('wa')"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></button><button onclick="shareTo('native')"><i class="fa-brands fa-instagram"></i><span>Instagram</span></button><button onclick="shareTo('native')"><i class="fa-brands fa-tiktok"></i><span>TikTok</span></button><button onclick="shareTo('x')"><i class="fa-brands fa-x-twitter"></i><span>Twitter / X</span></button></div></div></div>
+<div id="shareModal" class="share-modal"><div class="share-modal-card"><button class="share-close" onclick="closeShare()" aria-label="Close">×</button><div class="eyebrow">SHARE ARTICLE</div><h3 id="shareTitle">Share</h3><p>Pilih platform untuk membagikan artikel ini.</p><div class="share-options"><button onclick="shareTo('wa')"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></button><button onclick="shareTo('instagram')"><i class="fa-brands fa-instagram"></i><span>Instagram</span></button><button onclick="shareTo('tiktok')"><i class="fa-brands fa-tiktok"></i><span>TikTok</span></button><button onclick="shareTo('x')"><i class="fa-brands fa-x-twitter"></i><span>Twitter / X</span></button></div></div></div>
 <footer>
   <div class="container">
     <div class="footer-top">
@@ -158,7 +186,29 @@ function likeBlog(id,btn){const key='bunbiteLike_'+id;const liked=localStorage.g
 function updateLikeButtons(){document.querySelectorAll('.like-btn').forEach(btn=>{const liked=localStorage.getItem('bunbiteLike_'+btn.dataset.id)==='1';btn.classList.toggle('liked',liked);btn.querySelector('i').className=liked?'fa-solid fa-heart':'fa-regular fa-heart';btn.querySelector('span').textContent=liked?'Liked':'Like';btn.querySelector('b').textContent=liked?'1':'0';});}
 function openShare(id){const a=BLOGS.find(x=>x.id===id);const modal=document.querySelector('#shareModal');const url=new URL(a.url,window.location.href).href;modal.dataset.url=url;modal.dataset.title=a.title;document.querySelector('#shareTitle').textContent=a.title;modal.classList.add('show');document.querySelector('#overlay').classList.add('show');}
 function closeShare(){document.querySelector('#shareModal').classList.remove('show');if(!document.querySelector('#cartDrawer')?.classList.contains('show'))document.querySelector('#overlay')?.classList.remove('show');}
-function shareTo(type){const m=document.querySelector('#shareModal'),url=m.dataset.url,title=m.dataset.title,text=title+' — BUNBITE';if(type==='wa')window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank');else if(type==='x')window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url),'_blank');else if(navigator.share)navigator.share({title,text,url}).catch(()=>{});else{navigator.clipboard?.writeText(url);alert('Link artikel sudah disalin. Tempelkan ke Instagram atau TikTok.');}}
+function copyAndOpenSocial(platform,url){
+  const target=platform==='instagram'?'https://www.instagram.com/':'https://www.tiktok.com/';
+  window.open(target,'_blank','noopener');
+  const message='Link artikel sudah disalin. Tempelkan link tersebut saat membuat postingan atau membagikannya di '+(platform==='instagram'?'Instagram.':'TikTok.');
+  function fallbackCopy(){
+    const field=document.createElement('textarea');
+    field.value=url;field.setAttribute('readonly','');
+    field.style.position='fixed';field.style.opacity='0';
+    document.body.appendChild(field);field.select();
+    try{document.execCommand('copy');alert(message);}
+    catch(e){alert('Silakan salin link artikel ini secara manual: '+url);}
+    field.remove();
+  }
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(url).then(()=>alert(message)).catch(fallbackCopy);
+  }else{fallbackCopy();}
+}
+function shareTo(type){
+ const m=document.querySelector('#shareModal'),url=m.dataset.url,title=m.dataset.title,text=title+' — BUNBITE';
+ if(type==='wa')window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank');
+ else if(type==='x')window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url),'_blank');
+ else if(type==='instagram'||type==='tiktok')copyAndOpenSocial(type,url);
+}
 document.addEventListener('DOMContentLoaded',()=>{renderLatest();filterBlogs();});
 </script>
 
