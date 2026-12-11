@@ -1,11 +1,31 @@
 <!DOCTYPE html>
 <html lang="id">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Contact — BUNBITE</title><link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><style>
+/* Header logo kecil di samping nama dan slogan */
+header .logo { display:flex; align-items:center; gap:14px; flex-shrink:0; }
+header .brand-logo { width:52px; height:52px; object-fit:contain; display:block; }
+header .brand-text { display:flex; flex-direction:column; justify-content:center; gap:3px; }
+header .brand-name { font-family:var(--font-heading); font-size:1.7rem; font-weight:700; line-height:1.1; color:var(--dark); }
+header .brand-text small { font-size:.65rem; letter-spacing:2px; font-weight:700; color:var(--muted); white-space:nowrap; }
+@media(max-width:768px) {
+ header .brand-logo { width:40px; height:40px; }
+ header .logo { gap:8px; }
+ header .brand-name { font-size:1.3rem; }
+ header .brand-text small { font-size:.5rem; letter-spacing:1px; }
+}
+</style>
+</head>
 <body>
 <header>
  <div class="container nav">
-  <a class="logo" href="index.html"><span class="bun">BUN</span><span class="bite">BITE</span><small>GOOD FOOD, HAPPY BITES!</small></a>
+  <a class="logo" href="index.html">
+   <img src="images/Logo Bunbite.PNG" alt="Logo BUNBITE" class="brand-logo">
+   <div class="brand-text">
+    <span class="brand-name">BUNBITE</span>
+    <small>GOOD FOOD, HAPPY BITES!</small>
+   </div>
+  </a>
   <nav class="navlinks"><a class="" href="index.html">Home</a><a class="" href="menu.html">Menu</a><a class="" href="about us.html">About Us</a><a class="" href="blog.html">Blog</a><a class="active" href="contact.htm">Contact</a></nav>
   <div class="nav-actions">
    <a class="order" href="menu.html">Order Now</a>
@@ -17,7 +37,7 @@
 
 <section class="page-banner"><img src="images/hero_contact.png" alt="BUNBITE Contact"><div class="container page-banner-content"><div class="eyebrow">COME BY · CONTACT</div><h1>Let’s talk,<br><em>let’s bite.</em></h1><p>Butuh bantuan soal pemesanan, ingin bekerja sama, atau punya kritik dan saran? Hubungi BUNBITE.</p></div></section>
 <section class="section"><div class="container contact-grid"><div class="contact-info"><div class="eyebrow">BUNBITE CONTACT</div><h2 style="color:white">We’d love to hear from you.</h2><p>Customer support dan informasi BUNBITE untuk membantu kebutuhanmu.</p><div class="contact-item"><small>WHATSAPP</small><br><b>085877620294</b></div><div class="contact-item"><small>OPENING HOURS</small><br><b>Monday — Sunday · 09.00 — 22.00 WIB</b></div><div class="contact-item"><small>SOCIAL</small><br><b>@bunbite</b></div></div>
-<div class="form-box"><div class="eyebrow">SEND A MESSAGE</div><h2 style="font-size:2.6rem">How can we help?</h2><form onsubmit="event.preventDefault();alert('Pesan berhasil dikirim (demo).')"><div class="form-grid"><div class="field"><label>Nama</label><input required placeholder="Nama kamu"></div><div class="field"><label>Email</label><input type="email" required placeholder="nama@email.com"></div><div class="field full"><label>Topik</label><select><option>Pertanyaan Pemesanan</option><option>Kerjasama</option><option>Kritik & Saran</option><option>Informasi Produk</option><option>Lainnya</option></select></div><div class="field full"><label>Pesan</label><textarea required placeholder="Tulis pesanmu..."></textarea></div></div><button class="btn btn-dark">Kirim Pesan</button></form></div></div>
+<div class="form-box"><div class="eyebrow">SEND A MESSAGE</div><h2 style="font-size:2.6rem">How can we help?</h2><form id="contactForm"><div class="form-grid"><div class="field"><label for="contactName">Nama</label><input id="contactName" type="text" required placeholder="Nama kamu"></div><div class="field"><label for="contactEmail">Email</label><input id="contactEmail" type="email" required placeholder="nama@email.com"></div><div class="field full"><label for="contactTopic">Topik</label><select id="contactTopic" required><option>Pertanyaan Pemesanan</option><option>Kerjasama</option><option>Kritik &amp; Saran</option><option>Informasi Produk</option><option>Lainnya</option></select></div><div class="field full"><label for="contactMessage">Pesan</label><textarea id="contactMessage" required placeholder="Tulis pesanmu..."></textarea></div></div><button type="submit" class="btn btn-dark">Kirim Pesan</button></form></div></div>
 <div class="container" style="margin-top:25px"><iframe class="map" src="https://www.google.com/maps?q=-7.5946,110.8078&output=embed" loading="lazy"></iframe><div style="margin-top:15px"><a class="btn btn-light" href="https://maps.app.goo.gl/FBPcXot8zXEKX2KH6" target="_blank">Open Google Maps</a></div></div>
 </section>
 <section class="cta-strip"><div class="container"><div><div class="eyebrow">FOLLOW BUNBITE</div><h2 style="color:white">Stay close to the bites.</h2></div></div></section>
@@ -210,4 +230,27 @@ function currentOpen(){
  document.querySelectorAll(".open-status").forEach(el=>{el.innerHTML=open?'<span class="dot"></span> Open now · 09.00–22.00 WIB':'<span class="dot" style="background:var(--red)"></span> Closed · Opens 09.00 WIB'})
 }
 document.addEventListener("DOMContentLoaded",()=>{renderCart();currentOpen()});
-</script></body></html>
+</script><script>
+// Form Contact: arahkan ke WhatsApp BUNBITE dengan isi pesan dari form
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const nama = document.getElementById("contactName").value.trim();
+  const email = document.getElementById("contactEmail").value.trim();
+  const topik = document.getElementById("contactTopic").value;
+  const pesan = document.getElementById("contactMessage").value.trim();
+  const nomorWhatsApp = "6285877620294";
+
+  const isiPesan = `Halo BUNBITE!
+Saya menghubungi melalui form Contact website.
+
+Nama: ${nama}
+Email: ${email}
+Topik: ${topik}
+Pesan: ${pesan}`;
+
+  // Pindah langsung ke WhatsApp (tab/halaman yang sama)
+  window.location.href = "https://wa.me/" + nomorWhatsApp + "?text=" + encodeURIComponent(isiPesan);
+});
+</script>
+</body></html>
