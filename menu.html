@@ -3,22 +3,142 @@
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Menu — BUNBITE</title><link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></head>
 <body>
+
 <header>
- <div class="container nav">
-  <a class="logo" href="index.html"><span class="bun">BUN</span><span class="bite">BITE</span><small>GOOD FOOD, HAPPY BITES!</small></a>
-  <nav class="navlinks"><a class="" href="index.html">Home</a><a class="active" href="menu.html">Menu</a><a class="" href="about us.html">About Us</a><a class="" href="blog.html">Blog</a><a class="" href="contact.htm">Contact</a></nav>
-  <div class="nav-actions">
-   <a class="order" href="menu.html">Order Now</a>
-   <button class="icon-btn" onclick="openSearch()" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
-   <button class="icon-btn" onclick="openDrawer()" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i></button>
+  <div class="container nav">
+
+    <!-- BRAND LOGO -->
+    <a class="logo" href="index.html">
+      <img src="images/Logo Bunbite.PNG" alt="Logo BUNBITE" class="brand-logo">
+
+      <div class="brand-text">
+        <span class="brand-name">BUNBITE</span>
+        <small>GOOD FOOD, HAPPY BITES!</small>
+      </div>
+    </a>
+
+    <!-- NAVIGATION -->
+    <nav class="navlinks">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="about us.html">About Us</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.htm">Contact</a>
+    </nav>
+
+    <!-- ACTIONS -->
+    <div class="nav-actions">
+      <a class="order" href="menu.html">Order Now</a>
+
+      <button class="icon-btn" onclick="openSearch()" aria-label="Search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+
+      <button class="icon-btn" onclick="openDrawer()" aria-label="Cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+      </button>
+    </div>
+
   </div>
- </div>
 </header>
+
 
 <main class="menu-page">
 <section class="page-banner"><img src="images/hero_menu.png" alt="BUNBITE Menu"><div class="container page-banner-content"><div class="eyebrow">BUNBITE MENU · 40 ITEMS</div><h1>Choose your favorite.</h1><p>Dari makanan lezat hingga minuman menyegarkan, temukan 40 pilihan menu favorit yang siap memanjakan seleramu dengan harga yang tetap bersahabat.</p></div></section>
 <div class="sticky-cats"><div class="container"><div class="catbar" id="catbar"><button class="active" data-cat="All">All (40)</button><button data-cat="Burger">Burger</button><button data-cat="Kebab">Kebab</button><button data-cat="Hotdog">Hotdog</button><button data-cat="Coffee">Coffee</button><button data-cat="Tea">Tea</button><button data-cat="Choco & Matcha">Choco & Matcha</button><button data-cat="Snack">Snack</button><button data-cat="Ice Cream">Ice Cream</button></div></div></div>
-<section class="section" style="padding-top:55px"><div class="container"><div class="search-box"><input id="menuSearch" placeholder="Search menu..." oninput="renderMenu()"><span>⌕</span></div><div id="menuGrid" class="menu-grid"></div><div class="show-more"><button id="showMore" class="btn btn-light">Show more</button></div></div></section>
+
+<!-- BUNBITE VIDEO SHOWCASE: tepat di bawah Hero dan sebelum Search -->
+<section class="bunbite-video-section" id="bunbite-video-section">
+  <div class="container">
+    <div class="bunbite-video-heading">
+      <div class="eyebrow">MADE WITH LOVE · SERVED WITH A SMILE</div>
+      <h2>From our kitchen to your happy bites.</h2>
+      <p>Freshly prepared, deliciously served, and made to be enjoyed. Lihat proses di balik setiap sajian BUNBITE!</p>
+    </div>
+
+    <div class="bunbite-video-frame">
+      <video
+        id="bunbiteShowcaseVideo"
+        class="bunbite-showcase-video"
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="images/hero_menu.png"
+        aria-label="Video BUNBITE: chef memasak, makanan disajikan, dan pelanggan menikmati hidangan">
+        <source src="images/Video Bunbite.mp4" type="video/mp4">
+        Browser kamu tidak mendukung pemutaran video.
+      </video>
+      <div class="bunbite-video-caption">
+        <span>COOKED FRESH</span>
+        <span>SERVED DELICIOUS</span>
+        <span>ENJOYED TOGETHER</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.bunbite-video-section {
+  padding: 58px 0 25px;
+  background: var(--cream, #f8f3ec);
+}
+.bunbite-video-heading {
+  max-width: 760px;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+.bunbite-video-heading h2 {
+  margin: 10px 0 12px;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.12;
+}
+.bunbite-video-heading p {
+  margin: 0 auto;
+  max-width: 650px;
+  color: var(--muted, #756b63);
+  line-height: 1.7;
+}
+.bunbite-video-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #17120f;
+  box-shadow: 0 18px 45px rgba(38, 24, 15, .16);
+}
+.bunbite-showcase-video {
+  display: block;
+  width: 100%;
+  height: clamp(280px, 56vw, 650px);
+  object-fit: cover;
+  background: #17120f;
+}
+.bunbite-video-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  padding: 24px 20px 20px;
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  background: linear-gradient(transparent, rgba(0,0,0,.72));
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  .bunbite-video-section { padding: 38px 0 18px; }
+  .bunbite-video-frame { border-radius: 14px; }
+  .bunbite-showcase-video { height: 300px; }
+  .bunbite-video-caption { gap: 8px 14px; font-size: .65rem; padding: 20px 12px 14px; }
+}
+</style>
+\n<section class="section" style="padding-top:55px"><div class="container"><div class="search-box"><input id="menuSearch" placeholder="Search menu..." oninput="renderMenu()"><span>⌕</span></div><div id="menuGrid" class="menu-grid"></div><div class="show-more"><button id="showMore" class="btn btn-light">Show more</button></div></div></section>
 </main>
 <script>
 let selectedCat="All", showAll=false;
@@ -224,4 +344,28 @@ function currentOpen(){
  document.querySelectorAll(".open-status").forEach(el=>{el.innerHTML=open?'<span class="dot"></span> Open now · 09.00–22.00 WIB':'<span class="dot" style="background:var(--red)"></span> Closed · Opens 09.00 WIB'})
 }
 document.addEventListener("DOMContentLoaded",()=>{renderCart();currentOpen()});
-</script></body></html>
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const video = document.getElementById("bunbiteShowcaseVideo");
+  const videoSection = document.getElementById("bunbite-video-section");
+  if (!video || !videoSection) return;
+
+  // Autoplay saat video masuk area layar ketika pengguna scroll.
+  // Video dijeda saat keluar dari layar agar tidak terus berjalan di background.
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        video.play().catch(() => {
+          // Autoplay bisa dibatasi browser; video tetap bisa diputar manual.
+        });
+      } else {
+        video.pause();
+      }
+    });
+  }, { threshold: 0.35 });
+
+  observer.observe(videoSection);
+});
+</script>
+\n</body></html>
