@@ -3,17 +3,45 @@
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Home — BUNBITE</title><link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></head>
 <body>
+
 <header>
- <div class="container nav">
-  <a class="logo" href="index.html"><span class="bun">BUN</span><span class="bite">BITE</span><small>GOOD FOOD, HAPPY BITES!</small></a>
-  <nav class="navlinks"><a class="active" href="index.html">Home</a><a class="" href="menu.html">Menu</a><a class="" href="about us.html">About Us</a><a class="" href="blog.html">Blog</a><a class="" href="contact.htm">Contact</a></nav>
-  <div class="nav-actions">
-   <a class="order" href="menu.html">Order Now</a>
-   <button class="icon-btn" onclick="openSearch()" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
-   <button class="icon-btn" onclick="openDrawer()" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i></button>
+  <div class="container nav">
+
+    <!-- BRAND LOGO -->
+    <a class="logo" href="index.html">
+      <img src="images/Logo Bunbite.PNG" alt="Logo BUNBITE" class="brand-logo">
+
+      <div class="brand-text">
+        <span class="brand-name">BUNBITE</span>
+        <small>GOOD FOOD, HAPPY BITES!</small>
+      </div>
+    </a>
+
+    <!-- NAVIGATION -->
+    <nav class="navlinks">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="about us.html">About Us</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.htm">Contact</a>
+    </nav>
+
+    <!-- ACTIONS -->
+    <div class="nav-actions">
+      <a class="order" href="menu.html">Order Now</a>
+
+      <button class="icon-btn" onclick="openSearch()" aria-label="Search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+
+      <button class="icon-btn" onclick="openDrawer()" aria-label="Cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+      </button>
+    </div>
+
   </div>
- </div>
 </header>
+
 
 <section class="hero">
  <img class="hero-bg" src="images/hero_home.png" alt="BUNBITE food" onerror="this.style.display='none'">
