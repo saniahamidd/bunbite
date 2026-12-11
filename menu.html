@@ -45,7 +45,6 @@
 
 <main class="menu-page">
 <section class="page-banner"><img src="images/hero_menu.png" alt="BUNBITE Menu"><div class="container page-banner-content"><div class="eyebrow">BUNBITE MENU · 40 ITEMS</div><h1>Choose your favorite.</h1><p>Dari makanan lezat hingga minuman menyegarkan, temukan 40 pilihan menu favorit yang siap memanjakan seleramu dengan harga yang tetap bersahabat.</p></div></section>
-<div class="sticky-cats"><div class="container"><div class="catbar" id="catbar"><button class="active" data-cat="All">All (40)</button><button data-cat="Burger">Burger</button><button data-cat="Kebab">Kebab</button><button data-cat="Hotdog">Hotdog</button><button data-cat="Coffee">Coffee</button><button data-cat="Tea">Tea</button><button data-cat="Choco & Matcha">Choco & Matcha</button><button data-cat="Snack">Snack</button><button data-cat="Ice Cream">Ice Cream</button></div></div></div>
 
 <!-- BUNBITE VIDEO SHOWCASE: tepat di bawah Hero dan sebelum Search -->
 <section class="bunbite-video-section" id="bunbite-video-section">
@@ -77,6 +76,10 @@
     </div>
   </div>
 </section>
+
+<div class="sticky-cats"><div class="container"><div class="catbar" id="catbar"><button class="active" data-cat="All">All (40)</button><button data-cat="Burger">Burger</button><button data-cat="Kebab">Kebab</button><button data-cat="Hotdog">Hotdog</button><button data-cat="Coffee">Coffee</button><button data-cat="Tea">Tea</button><button data-cat="Choco & Matcha">Choco & Matcha</button><button data-cat="Snack">Snack</button><button data-cat="Ice Cream">Ice Cream</button></div></div></div>
+
+
 
 <style>
 .bunbite-video-section {
@@ -138,7 +141,7 @@
   .bunbite-video-caption { gap: 8px 14px; font-size: .65rem; padding: 20px 12px 14px; }
 }
 </style>
-\n<section class="section" style="padding-top:55px"><div class="container"><div class="search-box"><input id="menuSearch" placeholder="Search menu..." oninput="renderMenu()"><span>⌕</span></div><div id="menuGrid" class="menu-grid"></div><div class="show-more"><button id="showMore" class="btn btn-light">Show more</button></div></div></section>
+<section class="section" style="padding-top:55px"><div class="container"><div class="search-box"><input id="menuSearch" placeholder="Search menu..." oninput="renderMenu()"><span>⌕</span></div><div id="menuGrid" class="menu-grid"></div><div class="show-more"><button id="showMore" class="btn btn-light">Show more</button></div></div></section>
 </main>
 <script>
 let selectedCat="All", showAll=false;
@@ -368,4 +371,4 @@ document.addEventListener("DOMContentLoaded", () => {
   observer.observe(videoSection);
 });
 </script>
-\n</body></html>
+</body></html>
