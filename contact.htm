@@ -203,21 +203,22 @@ function checkout(){
  const items=cart.map(x=>`• ${x.name} x${x.qty} = ${rupiah(x.price*x.qty)}`).join("\n");
  const total=cart.reduce((sum,x)=>sum+x.price*x.qty,0);
 
- const message=`Halo BUNBITE! 👋
+ const message=`Halo BUNBITE!
 
 Nama: [Isi nama kamu]
 Nomor HP: [Isi nomor HP kamu]
-Alamat: [Isi alamat lengkap kamu]
+Jam Pengambilan: [Isi jam ambil, misal 13.00 WIB / Segera]
 
 Pesanan:
 ${items}
 
 Total Harga: ${rupiah(total)}
 
-Saya ingin melakukan pemesanan. Terima kasih!`;
+Saya ingin melakukan pemesanan dan menunggu info QRIS. Terima kasih!`;
 
  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,"_blank");
 }
+
 function openSearch(){document.querySelector("#overlay")?.classList.add("show");document.querySelector("#searchModal")?.classList.add("show");document.querySelector("#globalSearch")?.focus()}
 function globalSearch(q){
  const out=document.querySelector("#searchResults"); if(!out)return;
