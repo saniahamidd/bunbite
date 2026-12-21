@@ -14,6 +14,42 @@ header .brand-text small { font-size:.65rem; letter-spacing:2px; font-weight:700
  header .brand-name { font-size:1.3rem; }
  header .brand-text small { font-size:.5rem; letter-spacing:1px; }
 }
+
+/* Formulir kontak dan komplain */
+.contact-form-box .form-intro { color:var(--muted); margin:0 0 18px; font-size:.9rem; }
+.contact-form-box .form-section-title { font-weight:700; font-size:.95rem; margin:20px 0 10px; }
+.contact-form-box .topic-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; padding:5px; background:#f4f0e8; border-radius:12px; }
+.contact-form-box .topic-tab { border:0; border-radius:8px; background:transparent; padding:10px 6px; color:var(--dark); font:inherit; font-size:.78rem; cursor:pointer; }
+.contact-form-box .topic-tab.active { background:#fff; color:var(--red); box-shadow:0 1px 5px #00000012; font-weight:700; }
+.contact-form-box .product-picker { border:1px solid #e5dfd5; background:#fbfaf7; border-radius:14px; padding:13px; margin-top:12px; }
+.contact-form-box .picker-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:.83rem; font-weight:700; margin-bottom:12px; }
+.contact-form-box .clear-products { border:0; background:none; color:var(--red); cursor:pointer; font:inherit; font-size:.75rem; white-space:nowrap; }
+.contact-form-box .category-tabs { display:flex; gap:6px; overflow-x:auto; padding:0 0 10px; }
+.contact-form-box .category-tab { border:1px solid #ddd7ce; background:#fff; color:var(--dark); border-radius:8px; padding:6px 10px; font:inherit; font-size:.72rem; white-space:nowrap; cursor:pointer; }
+.contact-form-box .category-tab.active { background:var(--dark); color:#fff; border-color:var(--dark); }
+.contact-form-box .product-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; max-height:265px; overflow-y:auto; padding:1px 5px 2px 1px; }
+.contact-form-box .product-option { display:flex; align-items:center; gap:8px; min-width:0; padding:7px; border:1px solid #e5dfd5; border-radius:10px; background:#fff; cursor:pointer; }
+.contact-form-box .product-option img { width:42px; height:42px; flex:0 0 42px; object-fit:cover; border-radius:7px; }
+.contact-form-box .product-option .product-option-text { min-width:0; flex:1; }
+.contact-form-box .product-option strong { display:block; font-size:.73rem; line-height:1.25; }
+.contact-form-box .product-option small { display:block; color:var(--muted); font-size:.68rem; margin-top:3px; }
+.contact-form-box .product-option input { width:16px; height:16px; accent-color:var(--red); flex:0 0 auto; }
+.contact-form-box .selected-products { display:flex; flex-wrap:wrap; gap:5px; margin-top:10px; font-size:.72rem; }
+.contact-form-box .selected-products span { color:var(--muted); align-self:center; }
+.contact-form-box .selected-product-chip { background:#f8e9e6; color:var(--red); border-radius:20px; padding:4px 8px; }
+.contact-form-box .complaint-types { display:flex; flex-wrap:wrap; gap:7px; }
+.contact-form-box .complaint-type { display:flex; align-items:center; gap:6px; border:1px solid #ddd7ce; border-radius:9px; background:#fff; padding:8px 10px; font-size:.76rem; cursor:pointer; }
+.contact-form-box .complaint-type:has(input:checked) { border-color:var(--red); color:var(--red); background:#fff8f6; }
+.contact-form-box .complaint-type input { accent-color:var(--red); }
+.contact-form-box .field label { display:block; margin-bottom:7px; }
+.contact-form-box .field input, .contact-form-box .field select, .contact-form-box .field textarea { width:100%; }
+.contact-form-box .field textarea { min-height:115px; }
+.contact-form-box .form-grid { row-gap:15px; }
+@media(max-width:600px) {
+ .contact-form-box .topic-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .contact-form-box .product-options { grid-template-columns:1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -37,7 +73,52 @@ header .brand-text small { font-size:.65rem; letter-spacing:2px; font-weight:700
 
 <section class="page-banner"><img src="images/hero_contact.png" alt="BUNBITE Contact"><div class="container page-banner-content"><div class="eyebrow">COME BY · CONTACT</div><h1>Let’s talk,<br><em>let’s bite.</em></h1><p>Butuh bantuan soal pemesanan, ingin bekerja sama, atau punya kritik dan saran? Hubungi BUNBITE.</p></div></section>
 <section class="section"><div class="container contact-grid"><div class="contact-info"><div class="eyebrow">BUNBITE CONTACT</div><h2 style="color:white">We’d love to hear from you.</h2><p>Customer support dan informasi BUNBITE untuk membantu kebutuhanmu.</p><div class="contact-item"><small>WHATSAPP</small><br><b>085877620294</b></div><div class="contact-item"><small>OPENING HOURS</small><br><b>Monday — Sunday · 09.00 — 22.00 WIB</b></div><div class="contact-item"><small>SOCIAL</small><br><b>@bunbite</b></div></div>
-<div class="form-box"><div class="eyebrow">SEND A MESSAGE</div><h2 style="font-size:2.6rem">How can we help?</h2><form id="contactForm"><div class="form-grid"><div class="field"><label for="contactName">Nama</label><input id="contactName" type="text" required placeholder="Nama kamu"></div><div class="field"><label for="contactEmail">Email</label><input id="contactEmail" type="email" required placeholder="nama@email.com"></div><div class="field full"><label for="contactTopic">Topik</label><select id="contactTopic" required><option>Pertanyaan Pemesanan</option><option>Kerjasama</option><option>Kritik &amp; Saran</option><option>Informasi Produk</option><option>Lainnya</option></select></div><div class="field full"><label for="contactMessage">Pesan</label><textarea id="contactMessage" required placeholder="Tulis pesanmu..."></textarea></div></div><button type="submit" class="btn btn-dark">Kirim Pesan</button></form></div></div>
+<div class="form-box contact-form-box">
+ <div class="eyebrow">CUSTOMER SERVICE</div>
+ <h2 style="font-size:2.3rem">Formulir Komplain &amp; Layanan Pelanggan</h2>
+ <p class="form-intro">Sampaikan komplain, pertanyaan, atau saran untuk BUNBITE. Pesanmu akan diteruskan langsung ke WhatsApp kami.</p>
+ <form id="contactForm">
+  <div class="field">
+   <label>Pilih Topik Layanan</label>
+   <div class="topic-tabs" role="group" aria-label="Topik layanan">
+    <button type="button" class="topic-tab active" data-topic="Komplain Produk">Komplain Produk</button>
+    <button type="button" class="topic-tab" data-topic="Tanya Menu">Tanya Menu</button>
+    <button type="button" class="topic-tab" data-topic="Saran Layanan">Saran Layanan</button>
+    <button type="button" class="topic-tab" data-topic="Pemesanan">Pemesanan</button>
+   </div>
+   <input type="hidden" id="contactTopic" value="Komplain Produk">
+  </div>
+
+  <div class="product-picker" id="productPicker">
+   <div class="picker-heading">
+    <span>1. Pilih Produk yang Ingin Dikomplain (Bisa Pilih Lebih dari Satu)</span>
+    <button type="button" class="clear-products" id="clearProducts">Hapus Pilihan</button>
+   </div>
+   <div class="category-tabs" id="productCategories"></div>
+   <div class="product-options" id="productOptions"></div>
+   <div class="selected-products" id="selectedProducts"><span>Produk dipilih:</span></div>
+  </div>
+
+  <div class="field full" id="complaintAreaSection" style="margin-top:18px">
+   <label>2. Pilih Bagian Keluhan</label>
+   <div class="complaint-types">
+    <label class="complaint-type"><input type="radio" name="complaintArea" value="Makanan & Minuman" checked> Makanan &amp; Minuman</label>
+    <label class="complaint-type"><input type="radio" name="complaintArea" value="Pesanan & Antrean"> Pesanan &amp; Antrean</label>
+    <label class="complaint-type"><input type="radio" name="complaintArea" value="Kasir & Staf"> Kasir &amp; Staf</label>
+    <label class="complaint-type"><input type="radio" name="complaintArea" value="Kebersihan"> Kebersihan</label>
+    <label class="complaint-type"><input type="radio" name="complaintArea" value="Pembayaran"> Pembayaran</label>
+   </div>
+  </div>
+
+  <div class="form-grid" style="margin-top:20px">
+   <div class="field"><label for="contactName">Nama</label><input id="contactName" type="text" required placeholder="Nama kamu"></div>
+   <div class="field"><label for="contactEmail">Email</label><input id="contactEmail" type="email" required placeholder="nama@email.com"></div>
+   <div class="field full"><label for="contactPhone">Nomor WhatsApp</label><input id="contactPhone" type="tel" required placeholder="Contoh: 08xxxxxxxxxx"></div>
+   <div class="field full"><label for="contactMessage">3. Ceritakan Keluhan atau Pesanmu</label><textarea id="contactMessage" required placeholder="Jelaskan kendala, kondisi produk, atau pertanyaanmu secara detail..."></textarea></div>
+  </div>
+  <button type="submit" class="btn btn-dark">Kirim Laporan</button>
+ </form>
+</div></div>
 <div class="container" style="margin-top:25px"><iframe class="map" src="https://www.google.com/maps?q=-7.5946,110.8078&output=embed" loading="lazy"></iframe><div style="margin-top:15px"><a class="btn btn-light" href="https://maps.app.goo.gl/FBPcXot8zXEKX2KH6" target="_blank">Open Google Maps</a></div></div>
 </section>
 <section class="cta-strip"><div class="container"><div><div class="eyebrow">FOLLOW BUNBITE</div><h2 style="color:white">Stay close to the bites.</h2></div></div></section>
@@ -232,26 +313,116 @@ function currentOpen(){
 }
 document.addEventListener("DOMContentLoaded",()=>{renderCart();currentOpen()});
 </script><script>
-// Form Contact: arahkan ke WhatsApp BUNBITE dengan isi pesan dari form
-document.getElementById("contactForm").addEventListener("submit", function(e) {
+// Form layanan pelanggan BUNBITE
+document.addEventListener("DOMContentLoaded", function () {
+ const topicButtons = document.querySelectorAll(".topic-tab");
+ const topicInput = document.getElementById("contactTopic");
+ const productPicker = document.getElementById("productPicker");
+ const complaintAreaSection = document.getElementById("complaintAreaSection");
+ const categoryBox = document.getElementById("productCategories");
+ const productBox = document.getElementById("productOptions");
+ const selectedBox = document.getElementById("selectedProducts");
+ const selectedProducts = new Set();
+ let activeCategory = "Semua Menu";
+
+ const categories = ["Semua Menu", ...new Set(PRODUCTS.map(product => product[1]))];
+
+ function renderCategories() {
+  categoryBox.innerHTML = categories.map(category =>
+   `<button type="button" class="category-tab ${category === activeCategory ? "active" : ""}" data-category="${category}">${category}</button>`
+  ).join("");
+  categoryBox.querySelectorAll(".category-tab").forEach(button => {
+   button.addEventListener("click", () => {
+    activeCategory = button.dataset.category;
+    renderCategories();
+    renderProducts();
+   });
+  });
+ }
+
+ function renderProducts() {
+  const shownProducts = activeCategory === "Semua Menu"
+   ? PRODUCTS
+   : PRODUCTS.filter(product => product[1] === activeCategory);
+
+  productBox.innerHTML = shownProducts.map(product => {
+   const [name, category, price, description, file] = product;
+   const checked = selectedProducts.has(name) ? "checked" : "";
+   return `<label class="product-option">
+    <img src="images/${file}" alt="${name}" onerror="this.style.visibility='hidden'">
+    <span class="product-option-text"><strong>${name}</strong><small>${rupiah(price)}</small></span>
+    <input type="checkbox" value="${name}" ${checked} aria-label="Pilih ${name}">
+   </label>`;
+  }).join("");
+
+  productBox.querySelectorAll('input[type="checkbox"]').forEach(input => {
+   input.addEventListener("change", () => {
+    if (input.checked) selectedProducts.add(input.value);
+    else selectedProducts.delete(input.value);
+    renderSelectedProducts();
+   });
+  });
+ }
+
+ function renderSelectedProducts() {
+  const names = [...selectedProducts];
+  selectedBox.innerHTML = `<span>Produk dipilih (${names.length}):</span>` +
+   (names.length ? names.map(name => `<span class="selected-product-chip">${name}</span>`).join("") : `<span>Belum ada</span>`);
+ }
+
+ topicButtons.forEach(button => {
+  button.addEventListener("click", () => {
+   topicButtons.forEach(item => item.classList.remove("active"));
+   button.classList.add("active");
+   topicInput.value = button.dataset.topic;
+   const isComplaint = button.dataset.topic === "Komplain Produk";
+   productPicker.style.display = isComplaint ? "block" : "none";
+   complaintAreaSection.style.display = isComplaint ? "block" : "none";
+  });
+ });
+
+ document.getElementById("clearProducts").addEventListener("click", () => {
+  selectedProducts.clear();
+  renderProducts();
+  renderSelectedProducts();
+ });
+
+ renderCategories();
+ renderProducts();
+ renderSelectedProducts();
+
+ document.getElementById("contactForm").addEventListener("submit", function(e) {
   e.preventDefault();
 
   const nama = document.getElementById("contactName").value.trim();
   const email = document.getElementById("contactEmail").value.trim();
-  const topik = document.getElementById("contactTopic").value;
+  const topik = topicInput.value;
+  const area = document.querySelector('input[name="complaintArea"]:checked')?.value || "-";
+  const nomorPelanggan = document.getElementById("contactPhone").value.trim();
   const pesan = document.getElementById("contactMessage").value.trim();
   const nomorWhatsApp = "6285877620294";
 
+  if (topik === "Komplain Produk" && selectedProducts.size === 0) {
+   alert("Silakan pilih minimal satu produk yang ingin dikomplain.");
+   return;
+  }
+
+  const daftarProduk = topik === "Komplain Produk" && selectedProducts.size ? [...selectedProducts].join(", ") : "-";
   const isiPesan = `Halo BUNBITE!
-Saya menghubungi melalui form Contact website.
+Saya menghubungi melalui formulir layanan pelanggan website.
 
 Nama: ${nama}
 Email: ${email}
-Topik: ${topik}
-Pesan: ${pesan}`;
+Topik Layanan: ${topik}
+Produk: ${daftarProduk}
+Bagian Keluhan: ${area}
+Nomor WhatsApp Pelanggan: ${nomorPelanggan}
 
-  // Pindah langsung ke WhatsApp (tab/halaman yang sama)
+Pesan:
+${pesan}`;
+
   window.location.href = "https://wa.me/" + nomorWhatsApp + "?text=" + encodeURIComponent(isiPesan);
+ });
 });
 </script>
 </body></html>
